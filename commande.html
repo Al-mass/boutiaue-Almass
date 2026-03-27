@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passer commande - FashionStyle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #ff6b6b;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .commande-container {
+            padding: 100px 0;
+            min-height: 80vh;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+        
+        .commande-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .resume-panier {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        
+        .resume-panier h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .produit-resume {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .total-resume {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .form-commande {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 50px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+        }
+        
+        @media (max-width: 768px) {
+            .commande-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Fashion<span>Style</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#produits">Boutique</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="panier-icon">
+                <a href="panier.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="panier-compteur" class="badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="commande-container">
+        <div class="container">
+            <h2 class="section-title">Passer la commande</h2>
+            
+            <div id="panier-vide" style="display: none; text-align: center; padding: 50px;">
+                <p>Votre panier est vide.</p>
+                <a href="index.html#produits" class="btn" style="width: auto; margin-top: 20px;">Continuer vos achats</a>
+            </div>
+            
+            <div id="commande-contenu">
+                <div class="commande-layout">
+                    <div class="resume-panier" id="resume-panier"></div>
+                    
+                    <div class="form-commande">
+                        <form id="commande-form">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Nom complet *</label>
+                                <input type="text" id="nom" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Email *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-phone"></i> Téléphone *</label>
+                                <input type="tel" id="telephone" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Adresse de livraison *</label>
+                                <textarea id="adresse" rows="3" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn">Confirmer la commande</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FashionStyle. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const produits = [
+            { id: 1, nom: "Abaya Noire Élégante", prix: 35000, image: "images/abdul.jpg" },
+            { id: 2, nom: "Abaya Hijra Classique", prix: 45000, image: "images/hijra.jpg" },
+            { id: 3, nom: "Abaya Hijrah Premium", prix: 40000, image: "images/hijrah.jpg" },
+            { id: 4, nom: "Abaya Hijrahr Deluxe", prix: 35000, image: "images/hijrahr.jpg" },
+            { id: 5, nom: "Abaya Mich Couture", prix: 55000, image: "images/mich.jpg" },
+            { id: 6, nom: "Abaya Pexel Luxe", prix: 60000, image: "images/pexel.jpg" }
+        ];
+        
+        function formatPrix(prix) {
+            return prix.toLocaleString('fr-FR') + ' FCFA';
+        }
+        
+        function getPanier() {
+            const saved = localStorage.getItem('panier');
+            return saved ? JSON.parse(saved) : [];
+        }
+        
+        function mettreAJourCompteur() {
+            const panier = getPanier();
+            const total = panier.reduce((sum, p) => sum + p.quantite, 0);
+            const compteur = document.getElementById('panier-compteur');
+            if (compteur) compteur.textContent = total;
+        }
+        
+        function afficherResume() {
+            const panier = getPanier();
+            
+            if (panier.length === 0) {
+                document.getElementById('commande-contenu').style.display = 'none';
+                document.getElementById('panier-vide').style.display = 'block';
+                return;
+            }
+            
+            document.getElementById('commande-contenu').style.display = 'block';
+            document.getElementById('panier-vide').style.display = 'none';
+            
+            let totalGeneral = 0;
+            let html = '<h3><i class="fas fa-shopping-cart"></i> Récapitulatif</h3>';
+            
+            panier.forEach(item => {
+                const produit = produits.find(p => p.id === item.id);
+                if (produit) {
+                    const sousTotal = produit.prix * item.quantite;
+                    totalGeneral += sousTotal;
+                    html += `
+                        <div class="produit-resume">
+                            <span>${produit.nom} x ${item.quantite}</span>
+                            <span>${formatPrix(sousTotal)}</span>
+                        </div>
+                    `;
+                }
+            });
+            
+            html += `
+                <div class="total-resume">
+                    Total : ${formatPrix(totalGeneral)}
+                </div>
+            `;
+            
+            document.getElementById('resume-panier').innerHTML = html;
+        }
+        
+        function sauvegarderCommande(commandeData) {
+            const commandes = JSON.parse(localStorage.getItem('commandes') || '[]');
+            const nouvelleCommande = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                ...commandeData,
+                statut: 'en_attente'
+            };
+            commandes.push(nouvelleCommande);
+            localStorage.setItem('commandes', JSON.stringify(commandes));
+            return nouvelleCommande.id;
+        }
+        
+        document.getElementById('commande-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const panier = getPanier();
+            if (panier.length === 0) {
+                alert('Votre panier est vide');
+                return;
+            }
+            
+            const nom = document.getElementById('nom').value;
+            const email = document.getElementById('email').value;
+            const telephone = document.getElementById('telephone').value;
+            const adresse = document.getElementById('adresse').value;
+            
+            if (!nom || !email || !telephone || !adresse) {
+                alert('Veuillez remplir tous les champs');
+                return;
+            }
+            
+            let total = 0;
+            const produitsCommande = panier.map(item => {
+                const produit = produits.find(p => p.id === item.id);
+                const sousTotal = produit.prix * item.quantite;
+                total += sousTotal;
+                return {
+                    id: item.id,
+                    nom: produit.nom,
+                    quantite: item.quantite,
+                    prix: produit.prix,
+                    sous_total: sousTotal
+                };
+            });
+            
+            const commandeData = {
+                nom: nom,
+                email: email,
+                telephone: telephone,
+                adresse: adresse,
+                produits: produitsCommande,
+                total: total
+            };
+            
+            const commandeId = sauvegarderCommande(commandeData);
+            
+            // Vider le panier
+            localStorage.removeItem('panier');
+            
+            // Rediriger vers la confirmation
+            window.location.href = `confirmation.html?id=${commandeId}`;
+        });
+        
+        // Initialisation
+        afficherResume();
+        mettreAJourCompteur();
+    </script>
+</body>
+</html>

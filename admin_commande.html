@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Gestion des Commandes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .stats {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .commande-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .commande-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .commande-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .commande-id {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        .commande-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .statut {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .statut-en-attente {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .statut-livree {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .statut-annulee {
+            background: #f44336;
+            color: white;
+        }
+        
+        .commande-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-item i {
+            color: #ff6b6b;
+            width: 20px;
+        }
+        
+        .produits-list {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .produit-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .produit-item:last-child {
+            border-bottom: none;
+        }
+        
+        .total {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .total span {
+            color: #ff6b6b;
+            font-size: 1.3rem;
+        }
+        
+        .commande-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #45a049;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #da190b;
+        }
+        
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #666;
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 0.8rem;
+        }
+        
+        .filtres {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .filtre-btn {
+            padding: 8px 20px;
+            border: 2px solid #ff6b6b;
+            background: transparent;
+            color: #ff6b6b;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filtre-btn.active,
+        .filtre-btn:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .actions-globales {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .commande-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .commande-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-shopping-cart"></i> Gestion des Commandes</h1>
+        
+        <div class="stats" id="stats"></div>
+        
+        <div class="actions-globales">
+            <button onclick="exporterCommandes()" class="btn btn-primary"><i class="fas fa-download"></i> Exporter toutes les commandes</button>
+            <button onclick="viderToutesCommandes()" class="btn btn-danger"><i class="fas fa-trash"></i> Vider toutes les commandes</button>
+            <a href="index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Retour à la boutique</a>
+        </div>
+        
+        <div class="filtres">
+            <button class="filtre-btn active" onclick="filtrerCommandes('all')">Toutes</button>
+            <button class="filtre-btn" onclick="filtrerCommandes('en_attente')">En attente</button>
+            <button class="filtre-btn" onclick="filtrerCommandes('livree')">Livrées</button>
+            <button class="filtre-btn" onclick="filtrerCommandes('annulee')">Annulées</button>
+        </div>
+        
+        <div id="commandes-list"></div>
+    </div>
+    
+    <!-- Modal de confirmation -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #ff9800; margin-bottom: 20px;"></i>
+            <h3 id="modal-title">Confirmation</h3>
+            <p id="modal-message">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            <div class="modal-buttons">
+                <button onclick="confirmerAction()" class="btn btn-danger">Confirmer</button>
+                <button onclick="fermerModal()" class="btn btn-secondary">Annuler</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let commandes = [];
+        let commandesFiltrees = [];
+        let actionEnAttente = null;
+        let commandeIdEnAttente = null;
+        
+        // Charger les commandes depuis localStorage
+        function chargerCommandes() {
+            const saved = localStorage.getItem('commandes');
+            commandes = saved ? JSON.parse(saved) : [];
+            commandesFiltrees = [...commandes];
+            afficherStats();
+            afficherCommandes();
+        }
+        
+        // Sauvegarder les commandes
+        function sauvegarderCommandes() {
+            localStorage.setItem('commandes', JSON.stringify(commandes));
+            chargerCommandes();
+        }
+        
+        // Afficher les statistiques
+        function afficherStats() {
+            const total = commandes.length;
+            const enAttente = commandes.filter(c => c.statut === 'en_attente').length;
+            const livrees = commandes.filter(c => c.statut === 'livree').length;
+            const annulees = commandes.filter(c => c.statut === 'annulee').length;
+            const totalVentes = commandes
+                .filter(c => c.statut === 'livree')
+                .reduce((sum, c) => sum + c.total, 0);
+            
+            document.getElementById('stats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${total}</div>
+                    <div class="stat-label">Total commandes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${enAttente}</div>
+                    <div class="stat-label">En attente</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${livrees}</div>
+                    <div class="stat-label">Livrées</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${annulees}</div>
+                    <div class="stat-label">Annulées</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalVentes.toLocaleString()} FCFA</div>
+                    <div class="stat-label">Chiffre d'affaires</div>
+                </div>
+            `;
+        }
+        
+        // Formater le prix
+        function formatPrix(prix) {
+            return prix.toLocaleString('fr-FR') + ' FCFA';
+        }
+        
+        // Formater la date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR') + ' ' + date.toLocaleTimeString('fr-FR');
+        }
+        
+        // Obtenir la classe du statut
+        function getStatutClass(statut) {
+            switch(statut) {
+                case 'en_attente': return 'statut-en-attente';
+                case 'livree': return 'statut-livree';
+                case 'annulee': return 'statut-annulee';
+                default: return '';
+            }
+        }
+        
+        // Obtenir le libellé du statut
+        function getStatutLibelle(statut) {
+            switch(statut) {
+                case 'en_attente': return 'En attente';
+                case 'livree': return 'Livrée';
+                case 'annulee': return 'Annulée';
+                default: return statut;
+            }
+        }
+        
+        // Afficher les commandes
+        function afficherCommandes() {
+            const container = document.getElementById('commandes-list');
+            
+            if (commandesFiltrees.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 50px;">Aucune commande trouvée.</p>';
+                return;
+            }
+            
+            container.innerHTML = commandesFiltrees.map(commande => `
+                <div class="commande-card" data-id="${commande.id}">
+                    <div class="commande-header">
+                        <div>
+                            <span class="commande-id">Commande #${commande.id}</span>
+                            <span class="statut ${getStatutClass(commande.statut)}">${getStatutLibelle(commande.statut)}</span>
+                        </div>
+                        <div class="commande-date">
+                            <i class="fas fa-calendar"></i> ${formatDate(commande.date)}
+                        </div>
+                    </div>
+                    
+                    <div class="commande-info">
+                        <div class="info-item">
+                            <i class="fas fa-user"></i>
+                            <span><strong>Client :</strong> ${escapeHtml(commande.nom)}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span><strong>Email :</strong> ${escapeHtml(commande.email)}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <span><strong>Tél :</strong> ${escapeHtml(commande.telephone)}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span><strong>Adresse :</strong> ${escapeHtml(commande.adresse)}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="produits-list">
+                        <strong><i class="fas fa-tags"></i> Produits commandés :</strong>
+                        ${commande.produits.map(p => `
+                            <div class="produit-item">
+                                <span>${escapeHtml(p.nom)} x ${p.quantite}</span>
+                                <span>${formatPrix(p.prix * p.quantite)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="total">
+                        <strong>Total :</strong> <span>${formatPrix(commande.total)}</span>
+                    </div>
+                    
+                    <div class="commande-actions">
+                        ${commande.statut === 'en_attente' ? `
+                            <button onclick="ouvrirModal('livrer', ${commande.id})" class="btn btn-success btn-sm">
+                                <i class="fas fa-check"></i> Marquer comme livrée
+                            </button>
+                            <button onclick="ouvrirModal('annuler', ${commande.id})" class="btn btn-warning btn-sm">
+                                <i class="fas fa-times"></i> Annuler la commande
+                            </button>
+                        ` : ''}
+                        <button onclick="ouvrirModal('supprimer', ${commande.id})" class="btn btn-danger btn-sm">
+                            <i class="fas fa-trash"></i> Supprimer
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Filtrer les commandes
+        function filtrerCommandes(statut) {
+            if (statut === 'all') {
+                commandesFiltrees = [...commandes];
+            } else {
+                commandesFiltrees = commandes.filter(c => c.statut === statut);
+            }
+            
+            // Mettre à jour les boutons actifs
+            document.querySelectorAll('.filtre-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            afficherCommandes();
+        }
+        
+        // Ouvrir la modal de confirmation
+        function ouvrirModal(action, commandeId) {
+            actionEnAttente = action;
+            commandeIdEnAttente = commandeId;
+            
+            const modal = document.getElementById('confirmModal');
+            const title = document.getElementById('modal-title');
+            const message = document.getElementById('modal-message');
+            
+            switch(action) {
+                case 'livrer':
+                    title.textContent = 'Confirmer la livraison';
+                    message.textContent = 'Êtes-vous sûr de vouloir marquer cette commande comme livrée ?';
+                    break;
+                case 'annuler':
+                    title.textContent = 'Annuler la commande';
+                    message.textContent = 'Êtes-vous sûr de vouloir annuler cette commande ?';
+                    break;
+                case 'supprimer':
+                    title.textContent = 'Supprimer la commande';
+                    message.textContent = 'Êtes-vous sûr de vouloir supprimer définitivement cette commande ? Cette action est irréversible.';
+                    break;
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        // Confirmer l'action
+        function confirmerAction() {
+            const commande = commandes.find(c => c.id === commandeIdEnAttente);
+            
+            if (!commande) return;
+            
+            switch(actionEnAttente) {
+                case 'livrer':
+                    commande.statut = 'livree';
+                    break;
+                case 'annuler':
+                    commande.statut = 'annulee';
+                    break;
+                case 'supprimer':
+                    commandes = commandes.filter(c => c.id !== commandeIdEnAttente);
+                    break;
+            }
+            
+            sauvegarderCommandes();
+            fermerModal();
+        }
+        
+        // Fermer la modal
+        function fermerModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+            actionEnAttente = null;
+            commandeIdEnAttente = null;
+        }
+        
+        // Exporter les commandes
+        function exporterCommandes() {
+            const dataStr = JSON.stringify(commandes, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            const exportFileDefaultName = `commandes_${new Date().toISOString().slice(0,19)}.json`;
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+        
+        // Vider toutes les commandes
+        function viderToutesCommandes() {
+            if (confirm('⚠️ ATTENTION : Êtes-vous sûr de vouloir supprimer TOUTES les commandes ? Cette action est irréversible.')) {
+                commandes = [];
+                sauvegarderCommandes();
+                alert('Toutes les commandes ont été supprimées.');
+            }
+        }
+        
+        // Échapper le HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Initialisation
+        chargerCommandes();
+        
+        // Fermer la modal en cliquant en dehors
+        window.onclick = function(event) {
+            const modal = document.getElementById('confirmModal');
+            if (event.target === modal) {
+                fermerModal();
+            }
+        }
+    </script>
+</body>
+</html>

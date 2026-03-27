@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation - FashionStyle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+            max-width: 1200px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #ff6b6b;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .confirmation-container {
+            padding: 120px 0 80px;
+        }
+        
+        .success-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .success-icon {
+            font-size: 80px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .success-card h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .commande-id {
+            background: #f0f0f0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        .commande-details {
+            text-align: left;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        
+        .detail-section {
+            margin-bottom: 20px;
+        }
+        
+        .detail-section h3 {
+            margin-bottom: 10px;
+            color: #ff6b6b;
+            font-size: 1rem;
+        }
+        
+        .produit-ligne {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .total-final {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #666;
+        }
+        
+        .btn-secondary:hover {
+            background: #555;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 50px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+        }
+        
+        @media (max-width: 768px) {
+            .confirmation-container {
+                padding: 100px 0 60px;
+            }
+            
+            .success-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Fashion<span>Style</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#produits">Boutique</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="confirmation-container">
+        <div class="container">
+            <div id="confirmation-content"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FashionStyle. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function formatPrix(prix) {
+            return prix.toLocaleString('fr-FR') + ' FCFA';
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR') + ' à ' + date.toLocaleTimeString('fr-FR');
+        }
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const commandeId = parseInt(urlParams.get('id'));
+        
+        const commandes = JSON.parse(localStorage.getItem('commandes') || '[]');
+        const commande = commandes.find(c => c.id === commandeId);
+        
+        if (commande) {
+            document.getElementById('confirmation-content').innerHTML = `
+                <div class="success-card">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Merci pour votre commande !</h2>
+                    <p>Votre commande a été enregistrée avec succès.</p>
+                    
+                    <div class="commande-id">Commande #${commande.id}</div>
+                    
+                    <div class="commande-details">
+                        <div class="detail-section">
+                            <h3><i class="fas fa-calendar"></i> Date de commande</h3>
+                            <p>${formatDate(commande.date)}</p>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h3><i class="fas fa-user"></i> Informations client</h3>
+                            <p><strong>Nom :</strong> ${escapeHtml(commande.nom)}</p>
+                            <p><strong>Email :</strong> ${escapeHtml(commande.email)}</p>
+                            <p><strong>Téléphone :</strong> ${escapeHtml(commande.telephone)}</p>
+                            <p><strong>Adresse :</strong> ${escapeHtml(commande.adresse)}</p>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h3><i class="fas fa-shopping-bag"></i> Produits commandés</h3>
+                            ${commande.produits.map(p => `
+                                <div class="produit-ligne">
+                                    <span>${escapeHtml(p.nom)} x ${p.quantite}</span>
+                                    <span>${formatPrix(p.prix * p.quantite)}</span>
+                                </div>
+                            `).join('')}
+                            <div class="total-final">
+                                Total : ${formatPrix(commande.total)}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <a href="index.html" class="btn">Continuer mes achats</a>
+                        <a href="admin_commandes.html" class="btn btn-secondary">Voir mes commandes</a>
+                    </div>
+                </div>
+            `;
+        } else {
+            document.getElementById('confirmation-content').innerHTML = `
+                <div class="success-card">
+                    <div class="success-icon" style="color: #f44336;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2>Commande non trouvée</h2>
+                    <p>Désolé, nous n'avons pas pu trouver votre commande.</p>
+                    <a href="index.html" class="btn">Retour à la boutique</a>
+                </div>
+            `;
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

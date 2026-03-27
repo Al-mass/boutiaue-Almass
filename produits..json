@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "nom": "Abaya Noire Élégante",
+        "prix": 35000,
+        "categorie": "femme",
+        "description": "Magnifique abaya noire avec broderies fines",
+        "image": "images/abdul.jpg"
+    },
+    {
+        "id": 2,
+        "nom": "Abaya Hijra Classique",
+        "prix": 45000,
+        "categorie": "femme",
+        "description": "Abaya Hijra en tissu de qualité supérieure",
+        "image": "images/hijra.jpg"
+    },
+    {
+        "id": 3,
+        "nom": "Abaya Hijrah Premium",
+        "prix": 40000,
+        "categorie": "femme",
+        "description": "Abaya Hijrah avec finitions dorées",
+        "image": "images/hijrah.jpg"
+    },
+    {
+        "id": 4,
+        "nom": "Abaya Hijrahr Deluxe",
+        "prix": 35000,
+        "categorie": "femme",
+        "description": "Abaya Hijrahr en soie naturelle",
+        "image": "images/hijrahr.jpg"
+    },
+    {
+        "id": 5,
+        "nom": "Abaya Mich Couture",
+        "prix": 55000,
+        "categorie": "femme",
+        "description": "Abaya Mich avec perles et cristaux",
+        "image": "images/mich.jpg"
+    },
+    {
+        "id": 6,
+        "nom": "Abaya Pexel Luxe",
+        "prix": 60000,
+        "categorie": "femme",
+        "description": "Abaya Pexel en velours avec motifs orientaux",
+        "image": "images/pexel.jpg"
+    }
+]

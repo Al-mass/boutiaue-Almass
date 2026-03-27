@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FamahStyle - Boutique d'Abayas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #ff6b6b;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .panier-icon {
+            position: relative;
+        }
+        
+        .panier-icon a {
+            color: #333;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/abdul.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+        
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .produits {
+            padding: 80px 0;
+            background: #f9f9f9;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .filtres {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .filtre-btn {
+            padding: 8px 20px;
+            margin: 0 5px;
+            border: 2px solid #ff6b6b;
+            background: transparent;
+            color: #ff6b6b;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filtre-btn.active,
+        .filtre-btn:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .produits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .produit-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .produit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .produit-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .produit-info {
+            padding: 1.5rem;
+        }
+        
+        .produit-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .prix {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 1rem 0;
+        }
+        
+        .btn-ajouter {
+            width: 100%;
+            padding: 10px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-ajouter:hover {
+            background: #ff5252;
+        }
+        
+        .promo-banner {
+            padding: 60px 0;
+            background: #f9f9f9;
+        }
+        
+        .promo-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .promo-image {
+            width: 50%;
+            height: 350px;
+            object-fit: cover;
+        }
+        
+        .promo-text {
+            flex: 1;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .promo-text h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .featured {
+            padding: 60px 0;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .featured-item {
+            text-align: center;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .featured-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .featured-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .featured-item h3 {
+            margin: 15px 0 5px;
+        }
+        
+        .featured-item p {
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .btn-small {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .contact {
+            padding: 80px 0;
+        }
+        
+        #contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        #contact-form input,
+        #contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            
+            .promo-content {
+                flex-direction: column;
+            }
+            
+            .promo-image {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Fatimah<span>Style</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#produits">Boutique</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="panier-icon">
+                <a href="#" onclick="afficherPanier(); return false;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="panier-compteur" class="badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero avec image de fond -->
+    <section class="hero" style="background-image: url('images/abdul.jpg');">
+        <div class="hero-content">
+            <h2>Collection Abayas 2026</h2>
+            <p>Élégance et modestie réunies</p>
+            <a href="#produits" class="btn">Découvrir la collection</a>
+        </div>
+    </section>
+
+    <!-- Bannière promotionnelle -->
+    <section class="promo-banner">
+        <div class="container">
+            <div class="promo-content">
+                <img src="images/mich.jpg" alt="Promotion" class="promo-image" onerror="this.src='https://via.placeholder.com/600x350?text=Image+non+trouvee'">
+                <div class="promo-text">
+                    <h3>Offre Spéciale Ramadan</h3>
+                    <p>-20% sur toutes les abayas</p>
+                    <a href="#produits" class="btn">Profiter de l'offre</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nouveautés -->
+    <section class="featured">
+        <div class="container">
+            <h2 class="section-title">Nos Abayas à l'honneur</h2>
+            <div class="featured-grid" id="featured-grid"></div>
+        </div>
+    </section>
+
+    <!-- Section produits -->
+    <section id="produits" class="produits">
+        <div class="container">
+            <h2 class="section-title">Toutes nos Abayas</h2>
+            <div class="filtres">
+                <button class="filtre-btn active" onclick="filtrerProduits('all')">Tous</button>
+                <button class="filtre-btn" onclick="filtrerProduits('femme')">Femme</button>
+                <button class="filtre-btn" onclick="filtrerProduits('homme')">Homme</button>
+                <button class="filtre-btn" onclick="filtrerProduits('accessoires')">Accessoires</button>
+            </div>
+            <div class="produits-grid" id="produits-grid"></div>
+        </div>
+    </section>
+
+    <!-- Section contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <form id="contact-form" onsubmit="envoyerMessage(event)">
+                <input type="text" id="contact-nom" placeholder="Votre nom" required>
+                <input type="email" id="contact-email" placeholder="Votre email" required>
+                <textarea id="contact-message" placeholder="Votre message" rows="5" required></textarea>
+                <button type="submit" class="btn">Envoyer</button>
+            </form>
+            <div id="contact-message-reponse" style="margin-top: 20px; text-align: center;"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FatimahStyle</h3>
+                    <p>Votre boutique en ligne de vêtements tendance</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="#produits">Boutique</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Suivez-nous</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FatmahStyle. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // LISTE COMPLETE DE VOS PRODUITS AVEC LEURS IMAGES
+        const produits = [
+            { id: 1, nom: "Abaya Noire Élégante", prix: 35000, categorie: "femme", image: "images/abdul.jpg" },
+            { id: 2, nom: "Abaya Hijra Classique", prix: 45000, categorie: "femme", image: "images/hijra.jpg" },
+            { id: 3, nom: "Abaya Hijrah Premium", prix: 40000, categorie: "femme", image: "images/hijrah.jpg" },
+            { id: 4, nom: "Abaya Hijrahr Deluxe", prix: 35000, categorie: "femme", image: "images/hijrahr.jpg" },
+            { id: 5, nom: "Abaya Mich Couture", prix: 55000, categorie: "femme", image: "images/mich.jpg" },
+            { id: 6, nom: "Abaya Pexel Luxe", prix: 60000, categorie: "femme", image: "images/pexel.jpg" }
+        ];
+        
+        let panier = [];
+        let produitsAffiches = [...produits];
+        
+        function formatPrix(prix) {
+            return prix.toLocaleString('fr-FR') + ' FCFA';
+        }
+        
+        function afficherProduits() {
+            const grid = document.getElementById('produits-grid');
+            if (!grid) return;
+            
+            if (produitsAffiches.length === 0) {
+                grid.innerHTML = '<p style="text-align:center;">Aucun produit trouvé</p>';
+                return;
+            }
+            
+            grid.innerHTML = produitsAffiches.map(p => `
+                <div class="produit-card">
+                    <img src="${p.image}" class="produit-image" onerror="this.src='https://via.placeholder.com/300x300?text=${p.nom}'">
+                    <div class="produit-info">
+                        <h3>${p.nom}</h3>
+                        <p class="prix">${formatPrix(p.prix)}</p>
+                        <button class="btn-ajouter" onclick="ajouterAuPanier(${p.id})">
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function afficherProduitsVedettes() {
+            const featuredGrid = document.getElementById('featured-grid');
+            if (!featuredGrid) return;
+            
+            const vedettes = produits.slice(0, 6);
+            
+            featuredGrid.innerHTML = vedettes.map(p => `
+                <div class="featured-item">
+                    <img src="${p.image}" onerror="this.src='https://via.placeholder.com/300x250?text=${p.nom}'">
+                    <h3>${p.nom}</h3>
+                    <p>${formatPrix(p.prix)}</p>
+                    <button class="btn-small" onclick="ajouterAuPanier(${p.id})">Ajouter au panier</button>
+                </div>
+            `).join('');
+        }
+        
+        function filtrerProduits(categorie) {
+            if (categorie === 'all') {
+                produitsAffiches = [...produits];
+            } else {
+                produitsAffiches = produits.filter(p => p.categorie === categorie);
+            }
+            afficherProduits();
+            
+            // Mettre à jour les boutons actifs
+            document.querySelectorAll('.filtre-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+        
+        function ajouterAuPanier(id) {
+            const produit = produits.find(p => p.id === id);
+            const existant = panier.find(p => p.id === id);
+            
+            if (existant) {
+                existant.quantite++;
+            } else {
+                panier.push({ ...produit, quantite: 1 });
+            }
+            
+            localStorage.setItem('panier', JSON.stringify(panier));
+            mettreAJourCompteur();
+            alert(`${produit.nom} ajouté au panier !`);
+        }
+        
+        function mettreAJourCompteur() {
+            const total = panier.reduce((sum, p) => sum + p.quantite, 0);
+            const compteur = document.getElementById('panier-compteur');
+            if (compteur) compteur.textContent = total;
+        }
+        
+        function afficherPanier() {
+            if (panier.length === 0) {
+                alert('Votre panier est vide');
+                return;
+            }
+            
+            let message = "🛒 VOTRE PANIER 🛒\n\n";
+            let total = 0;
+            
+            panier.forEach(p => {
+                const sousTotal = p.prix * p.quantite;
+                total += sousTotal;
+                message += `${p.nom} x ${p.quantite} = ${formatPrix(sousTotal)}\n`;
+            });
+            
+            message += `\n━━━━━━━━━━━━━━━━━━\n`;
+            message += `TOTAL : ${formatPrix(total)}\n\n`;
+            message += `✅ Pour valider la commande, contactez-nous !`;
+            
+            alert(message);
+        }
+        
+        function envoyerMessage(event) {
+            event.preventDefault();
+            
+            const nom = document.getElementById('contact-nom').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
+            const reponseDiv = document.getElementById('contact-message-reponse');
+            
+            const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+            messages.push({
+                id: Date.now(),
+                nom: nom,
+                email: email,
+                message: message,
+                date: new Date().toLocaleString()
+            });
+            localStorage.setItem('messages', JSON.stringify(messages));
+            
+            reponseDiv.innerHTML = '<p style="color: green;">✅ Message envoyé avec succès !</p>';
+            document.getElementById('contact-form').reset();
+            
+            setTimeout(() => {
+                reponseDiv.innerHTML = '';
+            }, 3000);
+        }
+        
+        // Charger le panier depuis localStorage
+        const savedPanier = localStorage.getItem('panier');
+        if (savedPanier) {
+            panier = JSON.parse(savedPanier);
+        }
+        
+        // Initialiser l'affichage
+        afficherProduits();
+        afficherProduitsVedettes();
+        mettreAJourCompteur();
+    </script>
+</body>
+</html>

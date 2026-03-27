@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Boutique</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>Test de chargement</h1>
+    <div id="resultat"></div>
+    
+    <script>
+        const resultat = document.getElementById('resultat');
+        
+        // Test 1: Vérifier si le script s'exécute
+        resultat.innerHTML += '<p>✅ Le script JavaScript s\'exécute correctement</p>';
+        
+        // Test 2: Vérifier si produits.json existe
+        fetch('produits.json')
+            .then(response => {
+                if (response.ok) {
+                    resultat.innerHTML += '<p>✅ produits.json trouvé</p>';
+                    return response.json();
+                } else {
+                    throw new Error('Fichier non trouvé');
+                }
+            })
+            .then(data => {
+                resultat.innerHTML += `<p>✅ produits.json chargé avec ${data.length} produits</p>`;
+                resultat.innerHTML += `<p>Premier produit: ${data[0].nom}</p>`;
+                resultat.innerHTML += `<p>Image: ${data[0].image}</p>`;
+            })
+            .catch(error => {
+                resultat.innerHTML += `<p style="color:red">❌ Erreur: ${error.message}</p>`;
+                resultat.innerHTML += '<p>Vérifiez que produits.json existe dans le même dossier</p>';
+            });
+        
+        // Test 3: Vérifier le dossier images
+        const testImage = new Image();
+        testImage.onload = function() {
+            resultat.innerHTML += '<p>✅ L\'image images/abdul.jpg existe</p>';
+        };
+        testImage.onerror = function() {
+            resultat.innerHTML += '<p style="color:orange">⚠️ L\'image images/abdul.jpg n\'existe pas</p>';
+        };
+        testImage.src = 'images/abdul.jpg';
+        
+        // Test 4: Vérifier localStorage
+        try {
+            localStorage.setItem('test', 'ok');
+            localStorage.removeItem('test');
+            resultat.innerHTML += '<p>✅ localStorage fonctionne</p>';
+        } catch(e) {
+            resultat.innerHTML += '<p style="color:orange">⚠️ localStorage non disponible</p>';
+        }
+        
+        // Test 5: Afficher le chemin actuel
+        resultat.innerHTML += `<p>Chemin actuel: ${window.location.pathname}</p>`;
+    </script>
+</body>
+</html>

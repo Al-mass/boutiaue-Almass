@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Messages</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .stats {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            min-width: 120px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        .message-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .message-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .message-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .message-nom {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        .message-email {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .message-date {
+            color: #999;
+            font-size: 0.8rem;
+        }
+        
+        .message-content {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        
+        .message-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #ff5252;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #da190b;
+        }
+        
+        .btn-secondary {
+            background: #666;
+            color: white;
+        }
+        
+        .actions-globales {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .status-lu {
+            background: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+        }
+        
+        .status-non-lu {
+            background: #ff9800;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-envelope"></i> Messages des clients</h1>
+        
+        <div class="stats" id="stats"></div>
+        
+        <div class="actions-globales">
+            <button onclick="exporterMessages()" class="btn btn-primary"><i class="fas fa-download"></i> Exporter tous les messages</button>
+            <button onclick="viderTousMessages()" class="btn btn-danger"><i class="fas fa-trash"></i> Vider tous les messages</button>
+            <a href="index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Retour à la boutique</a>
+        </div>
+        
+        <div id="messages-list"></div>
+    </div>
+    
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #ff9800; margin-bottom: 20px;"></i>
+            <h3>Confirmation</h3>
+            <p id="modal-message">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            <div class="modal-buttons">
+                <button onclick="confirmerAction()" class="btn btn-danger">Confirmer</button>
+                <button onclick="fermerModal()" class="btn btn-secondary">Annuler</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let messages = [];
+        let messageIdEnAttente = null;
+        
+        function chargerMessages() {
+            const saved = localStorage.getItem('messages');
+            messages = saved ? JSON.parse(saved) : [];
+            afficherStats();
+            afficherMessages();
+        }
+        
+        function sauvegarderMessages() {
+            localStorage.setItem('messages', JSON.stringify(messages));
+            chargerMessages();
+        }
+        
+        function afficherStats() {
+            const total = messages.length;
+            const nonLus = messages.filter(m => !m.lu).length;
+            
+            document.getElementById('stats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${total}</div>
+                    <div class="stat-label">Total messages</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${nonLus}</div>
+                    <div class="stat-label">Non lus</div>
+                </div>
+            `;
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR') + ' ' + date.toLocaleTimeString('fr-FR');
+        }
+        
+        function marquerCommeLu(id) {
+            const message = messages.find(m => m.id === id);
+            if (message) {
+                message.lu = true;
+                sauvegarderMessages();
+            }
+        }
+        
+        function supprimerMessage(id) {
+            messages = messages.filter(m => m.id !== id);
+            sauvegarderMessages();
+        }
+        
+        function ouvrirModal(action, id) {
+            messageIdEnAttente = id;
+            const modal = document.getElementById('confirmModal');
+            const modalMessage = document.getElementById('modal-message');
+            
+            if (action === 'supprimer') {
+                modalMessage.textContent = 'Êtes-vous sûr de vouloir supprimer ce message ? Cette action est irréversible.';
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        function confirmerAction() {
+            if (messageIdEnAttente) {
+                supprimerMessage(messageIdEnAttente);
+                messageIdEnAttente = null;
+            }
+            fermerModal();
+        }
+        
+        function fermerModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+            messageIdEnAttente = null;
+        }
+        
+        function afficherMessages() {
+            const container = document.getElementById('messages-list');
+            
+            if (messages.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 50px;">Aucun message pour le moment.</p>';
+                return;
+            }
+            
+            container.innerHTML = messages.slice().reverse().map(message => `
+                <div class="message-card">
+                    <div class="message-header">
+                        <div class="message-info">
+                            <span class="message-nom"><i class="fas fa-user"></i> ${escapeHtml(message.nom)}</span>
+                            <span class="message-email"><i class="fas fa-envelope"></i> ${escapeHtml(message.email)}</span>
+                            <span class="${message.lu ? 'status-lu' : 'status-non-lu'}">
+                                ${message.lu ? 'Lu' : 'Non lu'}
+                            </span>
+                        </div>
+                        <div class="message-date">
+                            <i class="fas fa-calendar"></i> ${formatDate(message.date)}
+                        </div>
+                    </div>
+                    <div class="message-content">
+                        <i class="fas fa-comment"></i> ${escapeHtml(message.message).replace(/\n/g, '<br>')}
+                    </div>
+                    <div class="message-actions">
+                        ${!message.lu ? `<button onclick="marquerCommeLu(${message.id})" class="btn btn-primary"><i class="fas fa-check"></i> Marquer comme lu</button>` : ''}
+                        <button onclick="ouvrirModal('supprimer', ${message.id})" class="btn btn-danger"><i class="fas fa-trash"></i> Supprimer</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function exporterMessages() {
+            const dataStr = JSON.stringify(messages, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            const exportFileDefaultName = `messages_${new Date().toISOString().slice(0,19)}.json`;
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+        
+        function viderTousMessages() {
+            if (confirm('⚠️ ATTENTION : Êtes-vous sûr de vouloir supprimer TOUS les messages ? Cette action est irréversible.')) {
+                messages = [];
+                sauvegarderMessages();
+                alert('Tous les messages ont été supprimés.');
+            }
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('confirmModal');
+            if (event.target === modal) {
+                fermerModal();
+            }
+        }
+        
+        chargerMessages();
+    </script>
+</body>
+</html>

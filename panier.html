@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier - FashionStyle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #ff6b6b;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .panier-icon {
+            position: relative;
+        }
+        
+        .panier-icon a {
+            color: #333;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+        }
+        
+        .panier-container {
+            padding: 100px 0;
+            min-height: 80vh;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .panier-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .panier-table th,
+        .panier-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .panier-table th {
+            background: #f9f9f9;
+            font-weight: 600;
+        }
+        
+        .panier-table img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .quantite-input {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .btn-supprimer {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-supprimer:hover {
+            background: #cc0000;
+        }
+        
+        .panier-total {
+            text-align: right;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .panier-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        .btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #666;
+        }
+        
+        .btn-secondary:hover {
+            background: #555;
+        }
+        
+        .panier-vide {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 50px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+        }
+        
+        @media (max-width: 768px) {
+            .panier-table {
+                font-size: 0.8rem;
+            }
+            
+            .panier-table th,
+            .panier-table td {
+                padding: 0.5rem;
+            }
+            
+            .panier-actions {
+                flex-direction: column;
+            }
+            
+            .panier-actions .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Fashion<span>Style</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#produits">Boutique</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="panier-icon">
+                <a href="panier.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="panier-compteur" class="badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="panier-container">
+        <div class="container">
+            <h2 class="section-title">Mon Panier</h2>
+            <div id="panier-contenu"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FashionStyle. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Produits (à synchroniser avec index.html)
+        const produits = [
+            { id: 1, nom: "Abaya Noire Élégante", prix: 35000, image: "images/abdul.jpg" },
+            { id: 2, nom: "Abaya Hijra Classique", prix: 45000, image: "images/hijra.jpg" },
+            { id: 3, nom: "Abaya Hijrah Premium", prix: 40000, image: "images/hijrah.jpg" },
+            { id: 4, nom: "Abaya Hijrahr Deluxe", prix: 35000, image: "images/hijrahr.jpg" },
+            { id: 5, nom: "Abaya Mich Couture", prix: 55000, image: "images/mich.jpg" },
+            { id: 6, nom: "Abaya Pexel Luxe", prix: 60000, image: "images/pexel.jpg" }
+        ];
+        
+        let panier = [];
+        
+        function formatPrix(prix) {
+            return prix.toLocaleString('fr-FR') + ' FCFA';
+        }
+        
+        function getPanier() {
+            const saved = localStorage.getItem('panier');
+            return saved ? JSON.parse(saved) : [];
+        }
+        
+        function sauvegarderPanier() {
+            localStorage.setItem('panier', JSON.stringify(panier));
+            mettreAJourCompteur();
+        }
+        
+        function mettreAJourCompteur() {
+            const total = panier.reduce((sum, p) => sum + p.quantite, 0);
+            const compteur = document.getElementById('panier-compteur');
+            if (compteur) compteur.textContent = total;
+        }
+        
+        function supprimerDuPanier(id) {
+            panier = panier.filter(p => p.id !== id);
+            sauvegarderPanier();
+            afficherPanier();
+        }
+        
+        function modifierQuantite(id, nouvelleQuantite) {
+            if (nouvelleQuantite < 1) {
+                supprimerDuPanier(id);
+                return;
+            }
+            const item = panier.find(p => p.id === id);
+            if (item) {
+                item.quantite = nouvelleQuantite;
+                sauvegarderPanier();
+                afficherPanier();
+            }
+        }
+        
+        function afficherPanier() {
+            panier = getPanier();
+            const container = document.getElementById('panier-contenu');
+            
+            if (panier.length === 0) {
+                container.innerHTML = `
+                    <div class="panier-vide">
+                        <i class="fas fa-shopping-cart" style="font-size: 64px; color: #ccc; margin-bottom: 20px;"></i>
+                        <p>Votre panier est vide.</p>
+                        <a href="index.html#produits" class="btn" style="margin-top: 20px;">Continuer vos achats</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            let totalGeneral = 0;
+            let html = `
+                <table class="panier-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Produit</th>
+                            <th>Prix unitaire</th>
+                            <th>Quantité</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            panier.forEach(item => {
+                const produit = produits.find(p => p.id === item.id);
+                if (produit) {
+                    const sousTotal = produit.prix * item.quantite;
+                    totalGeneral += sousTotal;
+                    
+                    html += `
+                        <tr>
+                            <td><img src="${produit.image}" onerror="this.src='https://via.placeholder.com/60x60'"></td>
+                            <td>${produit.nom}</td>
+                            <td>${formatPrix(produit.prix)}</td>
+                            <td>
+                                <input type="number" class="quantite-input" value="${item.quantite}" min="1" onchange="modifierQuantite(${item.id}, this.value)">
+                            </td>
+                            <td>${formatPrix(sousTotal)}</td>
+                            <td>
+                                <button class="btn-supprimer" onclick="supprimerDuPanier(${item.id})">
+                                    <i class="fas fa-trash"></i> Supprimer
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }
+            });
+            
+            html += `
+                    </tbody>
+                </table>
+                <div class="panier-total">
+                    <h3>Total général : ${formatPrix(totalGeneral)}</h3>
+                </div>
+                <div class="panier-actions">
+                    <a href="index.html#produits" class="btn btn-secondary">Continuer mes achats</a>
+                    <a href="commande.html" class="btn">Passer la commande</a>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        // Initialisation
+        panier = getPanier();
+        afficherPanier();
+        mettreAJourCompteur();
+    </script>
+</body>
+</html>
